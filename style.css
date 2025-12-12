@@ -1,0 +1,72 @@
+@import url("https://fonts.googleapis.com/css2?family-Muli&display=swap");
+/* Google Fonts'tan "Muli" adlı yazı tipini içe aktarır (sayfada bu font kullanılacak). */
+
+* {
+    box-sizing: border-box;
+    /* Tüm elementlerde padding ve border genişliği toplam boyuta dahil edilir. 
+       Yani boyut hesaplamaları daha düzenli olur. */
+}
+
+body {
+    font-family: "Muli", sans-serif; /* Sayfanın genel yazı tipi */
+    display: flex; /* İçerikleri yatayda hizalamak için esnek kutu yapısı */
+    align-items: center; /* Dikeyde ortalama */
+    justify-content: center; /* Yatayda ortalama */
+    height: 100vh; /* Ekran yüksekliğinin tamamını kaplar */
+    overflow: hidden; /* Taşan kısımları gizler */
+    margin: 0; /* Sayfa kenar boşluklarını sıfırlar */
+}
+
+.container {
+   display: flex; /* İçindeki panelleri yan yana dizer */
+   width: 90vw; /* Genişliği ekranın %90’ı kadar yapar */
+}
+
+.panel {
+    background-size: auto 100%; /* Arka plan resmini yüksekliğe göre ayarlar */
+    background-position: center; /* Arka plan resmini ortalar */
+    background-repeat: no-repeat; /* Resmin tekrarlanmasını engeller */
+    height: 80vh; /* Her panelin yüksekliğini ekranın %80’i kadar yapar */
+    border-radius: 50px; /* Köşeleri yuvarlatır */
+    color: #fff; /* Yazı rengini beyaz yapar */
+    cursor: pointer; /* Üzerine gelince fare imleci el simgesi olur */
+    flex: 0.5; /* Her panel başlangıçta küçük olur (oran olarak 0.5 yer kaplar) */
+    margin: 10px; /* Paneller arasında boşluk bırakır */
+    position: relative; /* İçindeki yazı (h3) için konumlandırma referansı olur */
+    transition: flex 0.7s ease-in; /* Genişleme efekti geçişli olur */
+    -webkit-transition: all 700ms ease-in; /* Safari tarayıcısı için geçiş uyumu */
+}
+
+.panel h3 {
+    font-size: 24px; /* Başlığın yazı boyutu */
+    position: absolute; /* Konumunu panele göre belirler */
+    bottom: 20px; /* Panelin altından 20px yukarıda */
+    left: 20px; /* Panelin solundan 20px içeride */
+    margin: 0; /* Varsayılan dış boşluğu kaldırır */
+    opacity: 0; /* Başlangıçta yazı görünmez */
+}
+
+.panel.active {
+    flex: 5; 
+    /* Tıklanan panel 5 kat genişler (diğerlerinden çok daha büyük görünür). */
+}
+
+.panel.active h3 {
+    opacity: 1; /* Aktif paneldeki başlık görünür hale gelir */
+    transition: opacity 0.3s ease-in 0.4s; 
+    /* Yazı 0.4 saniye sonra yavaşça görünür (güzel bir animasyon efekti verir) */
+}
+
+@media (max-width: 480px) {
+    /* Ekran genişliği 480px’den küçükse (örneğin telefonda) aşağıdaki ayarlar uygulanır */
+    
+    .container {
+        width: 100vw; /* Küçük ekranda tam genişlik kaplar */
+    }
+
+    .panel:nth-of-type(4),
+    .panel:nth-of-type(5) {
+        display: none; 
+        /* 4. ve 5. resimleri küçük ekranda gizler, sadece ilk 3’ü görünür */
+    }
+}
